@@ -1,0 +1,474 @@
+<!DOCTYPE html> <!-- ประกาศให้เบราว์เซอร์รู้ว่านี่คือเอกสาร HTML5 ยุคใหม่ -->
+<html lang="th"> <!-- กำหนดภาษาหลักของหน้าเว็บให้เป็นภาษาไทย -->
+
+<head> <!-- โซนข้อมูลหลังบ้านสำหรับตั้งค่าระบบและดึงไฟล์ภายนอก -->
+    <meta charset="UTF-8"> <!-- ตั้งค่าการถอดรหัสตัวอักษรให้รองรับภาษาไทยได้สมบูรณ์ ไม่เป็นต่างดาว -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ตั้งค่าให้หน้าเว็บยืดหยุ่นตามขนาดหน้าจอมือถือและคอมพิวเตอร์ -->
+    <title>บริการของเรา - IT Mali Center</title> <!-- ชื่อหัวข้อที่จะไปปรากฏบนแท็บของเบราว์เซอร์ -->
+
+    <!-- 🌐 ดึงไฟล์สไตล์หลักของ Bootstrap 5 เข้ามาช่วยจัดโครงสร้างเว็บ -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 🎨 ดึงชุดไอคอนกราฟิกของ Bootstrap Icons มาใช้ตกแต่งหน้าเว็บ -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        /* 🎨 เปิดโซนแต่งตัว (CSS) เพื่อทาสีและจัดระยะความสวยงาม */
+
+        body {
+            /* ตั้งค่าสไตล์พื้นฐานให้กับตัวบอดี้ของหน้าเว็บทั้งหมด */
+            background-color: #f8f9fa;
+            /* ถมสีพื้นหลังเว็บด้วยสีเทาจาง ๆ เพื่อให้กล่องการ์ดสีขาวดูลอยเด่น */
+            padding-top: 75px;
+            /* 🔥 เติมบรรทัดนี้: เพื่อเว้นช่องไฟด้านบนหลบแถบเมนูสีดำที่ล็อกค้างไว้คราบบบ */
+            padding-bottom: 75px;
+            /* 🔥 ปรับระยะก้นเว็บเพิ่มเป็น 75px เพื่อไม่ให้แถบเมนูด้านล่างบนมือถือไปบังเนื้อหา Footer */
+        }
+
+        /* ปิดการตั้งค่าสไตล์พื้นฐานของ body */
+
+        /* ---------------------------------------------------
+           [CSS กล่องที่ 1] แถบเมนูด้านบนสุด (Navbar) ปรับขนาดเท่าหน้าแรกแล้ว
+           --------------------------------------------------- */
+        .navbar-dark-custom {
+            /* สร้างคลาสพิเศษสำหรับตกแต่งแผงเมนูด้านบน */
+            background-color: #111111;
+            /* พ่นสีพื้นหลังของแถบเมนูให้เป็นสีดำเข้มสนิท */
+            padding: 15px 0;
+            /* ระยะช่องไฟบน-ล่างเป็น 15px เท่ากันทุกหน้าเว็บ */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            /* เติมเงาสีดำจาง ๆ ใต้แถบเมนูเพื่อความสม่ำเสมอเหมือนหน้าแรกคราบบบ */
+        }
+
+        /* ปิดการตั้งค่าคลาส navbar-dark-custom */
+
+        .navbar-dark-custom .nav-logo {
+            /* ตกแต่งเฉพาะตัวหนังสือโลโก้ร้านในแถบเมนู */
+            color: #ff7a00 !important;
+            /* บังคับพ่นสีส้มประจำแบรนด์ลงบนตัวอักษรโลโก้ */
+            font-weight: bold;
+            /* ปรับตัวหนังสือให้หนาเด่นชัดเจน */
+            font-size: 1.5rem;
+            /* ขยายขนาดตัวอักษรโลโก้ให้ใหญ่เต็มตา */
+            text-decoration: none;
+            /* ลบเส้นใต้ลิงก์ของโลโก้ออกไป */
+        }
+
+        /* ปิดการตั้งค่าคลาส nav-logo */
+
+        .navbar-dark-custom .nav-link {
+            /* ตกแต่งลิงก์เมนูต่าง ๆ บนจอคอมพิวเตอร์ */
+            color: #ffffff !important;
+            /* กำหนดให้สีตัวหนังสือเริ่มต้นเป็นสีขาวบริสุทธิ์ */
+            font-weight: 500;
+            /* ปรับความหนาตัวอักษรให้อยู่ในระดับปานกลางดูแพง */
+            padding: 8px 16px !important;
+            /* เว้นช่องไฟรอบ ๆ ปุ่มเมนูให้กดง่ายไม่เบียดกัน */
+            transition: color 0.2s ease;
+            /* สั่งให้ระบบเฟดสีนุ่ม ๆ เวลาเมาส์ชี้ไปโดน */
+        }
+
+        /* ปิดการตั้งค่าคลาส nav-link */
+
+        .navbar-dark-custom .nav-link:hover,
+        /* สั่งงานตอนที่เมาส์ชี้ไปที่ลิงก์เมนู */
+        .navbar-dark-custom .nav-link.active {
+            /* สั่งงานตอนที่ลิงก์นั้นเปิดใช้งานอยู่ (Active) */
+            color: #ff7a00 !important;
+            /* เปลี่ยนตัวหนังสือให้กลายเป็นสีส้มสว่างทันที */
+        }
+
+        /* ปิดการตั้งค่าสถานะ hover และ active ของ nav-link */
+
+        .navbar-toggler {
+            /* ตกแต่งตัวปุ่ม 3 ขีดบนมือถือ */
+            border-color: rgba(255, 255, 255, 0.1);
+            /* ใส่เส้นขอบปุ่มบาง ๆ สีขาวจาง ๆ */
+        }
+
+        /* ปิดการตั้งค่าคลาส navbar-toggler */
+
+        .navbar-toggler:focus {
+            /* สั่งงานตอนที่นิ้วกดจิ้มไปที่ปุ่ม 3 ขีด */
+            box-shadow: none;
+            /* ลบเส้นเรืองแสงขอบสีฟ้าที่ติดมาจากระบบเดิมออกไป */
+        }
+
+        /* ปิดการตั้งค่าสถานะ focus ของ navbar-toggler */
+
+        /* ---------------------------------------------------
+           [CSS กล่องที่ 2] แถบเมนูด้านล่างสุดบนมือถือ (Mobile Bottom Nav)
+           --------------------------------------------------- */
+        .mobile-bottom-nav {
+            /* สร้างคลาสสำหรับคุมแผงเมนูด้านล่างสุดของจอ */
+            position: fixed;
+            /* ล็อกตำแหน่งกล่องให้ตรึงอยู่กับที่ ไม่เลื่อนหายไปไหน */
+            bottom: 0;
+            /* ดึงกล่องให้ลงไปแนบสนิทอยู่ขอบล่างสุดของหน้าจอ */
+            left: 0;
+            /* ขยายฝั่งซ้ายให้ชนขอบจอ */
+            right: 0;
+            /* ขยายฝั่งขวาให้ชนขอบจอ */
+            height: 65px;
+            /* กำหนดความสูงของแผงเมนูด้านล่างไว้ที่ 65 พิกเซล */
+            background-color: #111111;
+            /* ใช้สีดำเนียน ๆ ล้อไปกับแถบด้านบน */
+            display: flex;
+            /* เปิดระบบจัดบล็อกแนวนอนเพื่อกระจายปุ่มเท่า ๆ กัน */
+            justify-content: space-around;
+            /* กระจายช่องไฟระหว่างปุ่มให้ห่างเท่ากันโดยอัตโนมัติ */
+            align-items: center;
+            /* จัดให้ไอคอนและตัวหนังสืออยู่กึ่งกลางแนวดิ่งพอดี */
+            border-top: 2px solid #2b2b2b;
+            /* ขีดเส้นใต้หลังคาแผงด้วยสีเทาเข้มเพื่อแยกเลเยอร์ */
+            z-index: 9999;
+            /* บังคับให้กล่องนี้ลอยอยู่เหนือทุกวัตถุบนหน้าเว็บ */
+        }
+
+        /* ปิดการตั้งค่าคลาส mobile-bottom-nav */
+
+        .mobile-nav-item {
+            /* ตกแต่งโครงสร้างภายในของแต่ละปุ่มเมนูด้านล่าง */
+            display: flex;
+            /* เปิดระบบโครงสร้างกล่องยืดหยุ่น */
+            flex-direction: column;
+            /* บังคับให้ไอคอนอยู่ด้านบนและตัวหนังสืออยู่ด้านล่างแนวตั้ง */
+            align-items: center;
+            /* จัดวัตถุให้อยู่ตรงกลางแกนกลาง */
+            justify-content: center;
+            /* จัดวัตถุให้อยู่ตรงกลางกล่อง */
+            color: #ffffff;
+            /* กำหนดให้สีไอคอนและตัวอักษรเริ่มต้นเป็นสีขาว */
+            text-decoration: none;
+            /* ลบเส้นใต้ลิงก์ของปุ่มออกไป */
+            font-size: 0.8rem;
+            /* ปรับขนาดตัวอักษรเมนูด้านล่างให้เล็กกะทัดรัด */
+            width: 33.33%;
+            /* แบ่งพื้นที่ให้ปุ่มละ 1 ใน 3 ของหน้าจอพอดีเป๊ะ */
+            height: 100%;
+            /* ให้ปุ่มยืดความสูงเต็มแผงเมนูเพื่อเพิ่มพื้นที่กด */
+            transition: all 0.2s ease;
+            /* ตั้งค่าให้เอฟเฟกต์เปลี่ยนสีทำงานนุ่มนวล */
+        }
+
+        /* ปิดการตั้งค่าคลาส mobile-nav-item */
+
+        .mobile-nav-item i {
+            /* ปรับแต่งขนาดไอคอนด้านล่าง */
+            font-size: 1.3rem;
+            /* ขยายขนาดหัวไอคอนให้ใหญ่เห็นชัดเจน */
+            margin-bottom: 2px;
+            /* ดันช่องไฟด้านล่างไอคอนเล็กน้อยไม่ให้เบียดตัวหนังสือ */
+        }
+
+        /* ปิดการตั้งค่าไอคอนในคลาส mobile-nav-item */
+
+        .mobile-nav-item:hover,
+        /* สั่งงานตอนนิ้วจิ้มหรือเมาส์ชี้เมนูด้านล่าง */
+        .mobile-nav-item.active {
+            /* สั่งงานปุ่มที่เป็นหน้านั้น ๆ อยู่ในปัจจุบัน */
+            color: #ff7a00 !important;
+            /* เปลี่ยนไอคอนและตัวหนังสือให้สว่างเป็นสีส้ม */
+        }
+
+        /* ปิดการตั้งค่าสถานะ hover และ active ของ mobile-nav-item */
+
+        @media (min-width: 992px) {
+
+            /* 🖥️ เงื่อนไข: ถ้าเปิดบนหน้าจอคอมพิวเตอร์ขนาดใหญ่ (992px ขึ้นไป) */
+            .mobile-bottom-nav {
+                /* สั่งงานที่กล่องเมนูด้านล่าง */
+                display: none !important;
+                /* บังคับให้ซ่อนแถบด้านล่างนี้ไปเลย ไม่ต้องแสดงบนคอม */
+            }
+
+            /* ปิดการซ่อน */
+        }
+
+        /* ปิดเงื่อนไขหน้าจอใหญ่ */
+
+        /* ---------------------------------------------------
+           [CSS กล่องที่ 3] ป้ายแบนเนอร์หัวข้อหน้า (Page Header)
+           --------------------------------------------------- */
+        .page-header {
+            background-color: #1f1f1f;
+            padding: 60px 0;
+            border-bottom: 2px solid #2b2b2b;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: #ffffff;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #b3b3b3 !important;
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+
+        /* ---------------------------------------------------
+           [CSS กล่องที่ 4] แผงสกรีนและควบคุมขนาดการ์ดบริการ
+           --------------------------------------------------- */
+        .services-grid-section {
+            padding: 60px 0;
+        }
+
+        .services-grid-section .col-md-4 {
+            display: flex;
+        }
+
+        .card-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            border: 1px solid #eef0f2;
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .card-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            border-color: rgba(255, 122, 0, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: #ff7a00;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .card-box h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #222222;
+            margin-bottom: 15px;
+        }
+
+        .card-box p {
+            color: #6c757d;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-btn {
+            border: 2px solid #ff7a00;
+            color: #ff7a00;
+            background-color: transparent;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        .card-btn:hover {
+            background-color: #ff7a00;
+            color: #ffffff !important;
+        }
+
+        /* ---------------------------------------------------
+           [CSS กล่องที่ 5] แถบแถลงการณ์ท้ายเว็บ (Footer)
+           --------------------------------------------------- */
+        .foot-box {
+            background-color: #111111;
+            padding: 50px 0 30px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .foot-title {
+            color: #ff7a00;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .foot-text {
+            color: #b3b3b3;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .foot-line {
+            border-top: 1px solid #2b2b2b;
+            margin: 0 auto 20px auto;
+            width: 80%;
+        }
+
+        .foot-copy {
+            color: #666666;
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+    </style> <!-- 🎨 ปิดโซนแต่งตัว (CSS) -->
+</head> <!-- ปิดส่วนหัวของเอกสาร -->
+
+<body> <!-- เปิดโซนร่างกาย (HTML) วัตถุที่จะแสดงบนหน้าจอจริง -->
+
+    <!-- ===================================================
+         🧱 โซน HTML: โครงสร้างวัตถุที่จะปรากฏบนหน้าจอเว็บ
+         =================================================== -->
+
+    <!-- 🌐 🔥 [กล่องที่ 1] แถบเมนูด้านบนสุด (Navbar) - เติมคลาส fixed-top ล็อกหนึบติดหน้าจอตามโจทย์คราบบบ -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-dark-custom fixed-top">
+        <!-- เปิดแท็บนำทางของ Bootstrap สไตล์มืดและล็อกบนสุด -->
+        <div class="container"> <!-- เปิดกล่องล็อกความกว้างหน้าจอให้สมดุลซ้ายขวา -->
+
+            <!-- โลโก้ชื่อร้านและรูปประแจสีส้มเด่นชัด ทางด้านซ้าย -->
+            <a class="nav-logo" href="index.html"><i class="bi bi-wrench"></i> IT Mali Center</a>
+
+            <!-- ปุ่ม 3 ขีด (Hamburger) สำหรับกดเปิด-ปิดเมนูบนมือถือ -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span> <!-- ไอคอนรูป 3 ขีดมาตรฐานของระบบ -->
+            </button> <!-- ปิดแท็กปุ่ม 3 ขีด -->
+
+            <!-- บล็อกรวบกลุ่มลิงก์เมนู: สั่งให้ซ่อนเข้าปุ่ม 3 ขีดบนมือถือ และกางออกแนวราบเมื่ออยู่บนจอคอม -->
+            <div class="collapse navbar-collapse" id="navbarNav"> <!-- เปิดบล็อกยุบขยายเมนูประสานงานกับ id ปุ่มกด -->
+                <div class="navbar-nav ms-auto"> <!-- เปิดกลุ่มเมนูลิงก์ และสั่งดันระยะให้ชิดขอบฝั่งขวา (ms-auto) -->
+                    <a class="nav-link" href="index.html">หน้าแรก</a>
+                    <a class="nav-link active" href="services.html">บริการของเรา</a>
+                    <!-- ใส่คลาส active ให้หน้านี้สว่างสีส้มประจำหน้า -->
+                    <a class="nav-link" href="contact.html">ติดต่อเรา</a>
+                </div> <!-- ปิดกลุ่มเมนูลิงก์ -->
+            </div> <!-- ปิดบล็อกยุบขยายเมนู -->
+
+        </div> <!-- ✅ ปิดกล่องล็อกความกว้างหน้าจอ (container) -->
+    </nav> <!-- ✅ ปิดแถบเมนูด้านบนสุด (Navbar) -->
+
+
+    <!-- 🖼️ [กล่องที่ 2] โครงสร้างป้ายแบนเนอร์หัวข้อหน้ากลางจอ -->
+    <section class="page-header">
+        <div class="container">
+            <h1>บริการทั้งหมดของเรา</h1>
+            <p>มุ่งมั่นแก้ไขทุกปัญหาคอมพิวเตอร์และมือถือของคุณ ด้วยช่างซ่อมมืออาชีพ</p>
+        </div>
+    </section>
+
+
+    <!-- 🧱 [กล่องที่ 3] โซนแแผงสกรีนรวมการ์ดบริการทั้ง 6 ใบ -->
+    <section class="services-grid-section">
+        <div class="container">
+            <div class="row">
+
+                <!-- 📦 [การ์ดใบที่ 1] บริการซ่อมคอมพิวเตอร์ -->
+                <div class="col-md-4">
+                    <div class="card-box">
+                        <i class="bi bi-laptop card-icon"></i>
+                        <h3>ซ่อมคอมพิวเตอร์ & โน้ตบุ๊ก</h3>
+                        <p>เปิดไม่ติด จอฟ้า เครื่องอืด ล้างเครื่องลงโปรแกรมใหม่ เปลี่ยนแบตเตอรี่ หรืออัปเกรดความเร็ว
+                            SSD/RAM</p>
+                        <a href="contact.html" class="btn card-btn w-100">ปรึกษาอาการซ่อม</a>
+                    </div>
+                </div>
+
+                <!-- 📱 [การ์ดใบที่ 2] บริการซ่อมมือถือ -->
+                <div class="col-md-4">
+                    <div class="card-box">
+                        <i class="bi bi-phone card-icon"></i>
+                        <h3>ซ่อมสมาร์ตโฟน & แท็บเล็ต</h3>
+                        <p>เปลี่ยนหน้าจอร้าว เปลี่ยนแบตเสื่อม ซ่อมพอร์ตชาร์จเสีย ล้างเครื่องปลดล็อกรหัส
+                            หรือซ่อมบอร์ดเปิดไม่ติด</p>
+                        <a href="contact.html" class="btn card-btn w-100">ปรึกษาอาการซ่อม</a>
+                    </div>
+                </div>
+
+                <!-- 💾 [การ์ดใบที่ 3] บริการกู้ข้อมูล -->
+                <div class="col-md-4">
+                    <div class="card-box">
+                        <i class="bi bi-database card-icon"></i>
+                        <h3>กู้ข้อมูล & สำรองระบบ</h3>
+                        <p>กู้ไฟล์รูปภาพ เอกสารงานโดนลบ ฮาร์ดดิสก์พัง แฟลชไดรฟ์เปิดไม่ได้
+                            หรือเซ็ตระบบเซิร์ฟเวอร์สำรองป้องกันข้อมูลหาย</p>
+                        <a href="contact.html" class="btn card-btn w-100">ปรึกษาอาการซ่อม</a>
+                    </div>
+                </div>
+
+                <!-- 🪟 [การ์ดใบที่ 4] บริการลง Windows -->
+                <div class="col-md-4 mt-4">
+                    <div class="card-box">
+                        <i class="bi bi-windows card-icon"></i>
+                        <h3>ลง Windows & โปรแกรม</h3>
+                        <p>ติดตั้ง Windows 10/11 แท้ ลงโปรแกรมใช้งาน โปรแกรมกราฟิก ล้างไวรัส สปายแวร์
+                            และเซ็ตอัปความปลอดภัยระบบ</p>
+                        <a href="contact.html" class="btn card-btn w-100">ปรึกษาอาการซ่อม</a>
+                    </div>
+                </div>
+
+                <!-- 🖨️ [การ์ดใบที่ 5] บริการซ่อมปริ้นเตอร์ -->
+                <div class="col-md-4 mt-4">
+                    <div class="card-box">
+                        <i class="bi bi-printer card-icon"></i>
+                        <h3>ซ่อมปริ้นเตอร์ & อุปกรณ์สำนักงาน</h3>
+                        <p>แก้ไขอาการกระดาษติด หมึกไม่ออก ติดตั้งระบบ Ink Tank ซ่อมบอร์ดปริ้นเตอร์
+                            หรือเซ็ตระบบแชร์ปริ้นเตอร์ในสำนักงาน</p>
+                        <a href="contact.html" class="btn card-btn w-100">ปรึกษาอาการซ่อม</a>
+                    </div>
+                </div>
+
+                <!-- 📹 [การ์ดใบที่ 6] บริการกล้องวงจรปิด -->
+                <div class="col-md-4 mt-4">
+                    <div class="card-box">
+                        <i class="bi bi-camera-video card-icon"></i>
+                        <h3>ติดตั้งกล้องวงจรปิด & เน็ตเวิร์ก</h3>
+                        <p>ออกแบบติดตั้งระบบกล้อง CCTV เซ็ตดูออนไลน์ผ่านมือถือ วางระบบโครงข่ายสายแลน และขยายสัญญาณ Wi-Fi
+                            ให้แรงทั่วบ้าน</p>
+                        <a href="contact.html" class="btn card-btn w-100">ปรึกษาอาการซ่อม</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 🖤 [กล่องที่ 4] โครงสร้างแผงเครดิตส่วนท้ายเว็บ (Footer) -->
+    <footer class="foot-box">
+        <div class="container">
+            <p class="foot-title"><i class="bi bi-tools"></i> IT Mali Center</p>
+            <p class="foot-text">ศูนย์ซ่อมคอมพิวเตอร์และมือถือครบวงจร อะไหล่แท้ ได้มาตรฐาน ซ่อมด่วนทันใจ</p>
+            <hr class="foot-line">
+            <p class="foot-copy">© 2026 IT MALI Center. All Rights Reserved. ออกแบบและพัฒนาโดย เสี่ยทนงทวย คงวรคอย</p>
+        </div>
+    </footer>
+
+
+    <!-- 🧱 [กล่องที่ 5] แถบสามปุ่มเมนูด้านล่างสุดบนมือถือ (Mobile Bottom Nav) ยึดล็อกติดขอบล่างถาวรเรียบร้อยด้วยคลาส CSS position: fixed ด้านบน -->
+    <div class="mobile-bottom-nav"> <!-- เปิดกล่องล็อกเมนูด้านล่างสุดของจอ -->
+        <!-- ปุ่มที่ 1 วิ่งไปหน้าแรก -->
+        <a href="index.html" class="mobile-nav-item"> <!-- เปิดลิงก์ปุ่มที่ 1 -->
+            <i class="bi bi-house-door-fill"></i> <!-- ใส่ไอคอนรูปบ้านแบบถมเต็ม -->
+            <span>หน้าแรก</span> <!-- ตัวหนังสือคำว่าหน้าแรกใต้ไอคอน -->
+        </a> <!-- ปิดลิงก์ปุ่มที่ 1 -->
+
+        <!-- ปุ่มที่ 2 วิ่งไปหน้าบริการ (เซ็ตคลาส active ให้เป็นสีส้มสว่างชัดเจนที่หน้านี้) -->
+        <a href="services.html" class="mobile-nav-item active"> <!-- เปิดลิงก์ปุ่มที่ 2 -->
+            <i class="bi bi-wrench-adjustable-circle"></i> <!-- ใส่ไอคอนรูปวงกลมประแจซ่อมแซม -->
+            <span>บริการ</span> <!-- ตัวหนังสือคำว่าบริการใต้ไอคอน -->
+        </a> <!-- ปิดลิงก์ปุ่มที่ 2 -->
+
+        <!-- ปุ่มที่ 3 วิ่งไปหน้าติดต่อแจ้งซ่อม -->
+        <a href="contact.html" class="mobile-nav-item"> <!-- เปิดลิงก์ปุ่มที่ 3 -->
+            <i class="bi bi-chat-dots-fill"></i> <!-- ใส่ไอคอนรูปกล่องข้อความพูดคุย -->
+            <span>แจ้งซ่อม</span> <!-- ตัวหนังสือคำว่าแจ้งซ่อมใต้ไอคอน -->
+        </a> <!-- ปิดลิงก์ปุ่มที่ 3 -->
+    </div> <!-- ✅ ปิดแถบสามปุ่มเมนูด้านล่างสุดบนมือถือ -->
+
+
+    <!-- 📜 [กล่องที่ 6] โซนเรียกใช้ระบบกลไก JavaScript ของ Bootstrap 5 -->
+    <!-- จำเป็นต้องใส่ตัวนี้ไว้ท้ายสุด เพื่อให้ปุ่ม 3 ขีดบนมือถือสามารถกดแล้วกางเข้า-กางออกได้จริงครับ -->
+    <!-- ดึงไฟล์สคริปต์ระบบ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body> <!-- ปิดโซนร่างกายหน้าเว็บ -->
+
+</html> <!-- ปิดโครงสร้างเอกสาร HTML ทั้งหมด -->

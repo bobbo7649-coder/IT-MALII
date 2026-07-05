@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดต่อแจ้งซ่อม - IT Mali Center</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 75px;
+            padding-bottom: 75px;
+        }
+
+        /* ปรับ padding ให้เท่ากับ index.html เพื่อขนาดสัดส่วนที่เท่ากัน */
+        .navbar-dark-custom {
+            background-color: #111111;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-logo {
+            color: #ff7a00 !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: #ffffff !important;
+            font-weight: 500;
+            padding: 8px 16px !important;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ff7a00 !important;
+        }
+
+        /* Mobile Bottom Nav Styles: ปรับขนาดไอคอนให้เท่ากับ index.html */
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 65px;
+            background-color: #111111;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 2px solid #2b2b2b;
+            z-index: 9999;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.8rem;
+            width: 33.33%;
+            height: 100%;
+        }
+
+        /* ปรับขนาดไอคอนให้ใหญ่ขึ้นเป็น 1.3rem ตามหน้า index.html */
+        .mobile-nav-item i {
+            font-size: 1.3rem;
+            margin-bottom: 2px;
+        }
+
+        .mobile-nav-item.active {
+            color: #ff7a00 !important;
+        }
+
+        @media (min-width: 992px) {
+            .mobile-bottom-nav {
+                display: none !important;
+            }
+        }
+
+        .page-header-banner {
+            background: linear-gradient(135deg, #111111 0%, #222222 100%);
+            border-bottom: 3px solid #ff7a00;
+        }
+
+        /* สไตล์อื่นๆ คงเดิมตามที่เสี่ยมีอยู่ */
+        .messenger-fab {
+            position: fixed;
+            right: 20px;
+            bottom: 90px;
+            width: 60px;
+            height: 60px;
+            background-color: #0084ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            border: none;
+            cursor: pointer;
+        }
+
+        .chat-box {
+            position: fixed;
+            right: 20px;
+            bottom: 160px;
+            width: 300px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            z-index: 1001;
+            display: none;
+            overflow: hidden;
+        }
+
+        .chat-box-header {
+            background-color: #0084ff;
+            color: #ffffff;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: move;
+        }
+
+        .chat-box-body {
+            padding: 16px;
+            background-color: #f8f9fa;
+        }
+
+        .chat-bubble {
+            background-color: #e9ecef;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .chat-box-cta {
+            width: 100%;
+            background-color: #0084ff;
+            color: #ffffff;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-dark-custom fixed-top">
+        <div class="container">
+            <a class="nav-logo" href="index.html"><i class="bi bi-wrench"></i> IT Mali Center</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span
+                    class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">หน้าแรก</a>
+                    <a class="nav-link" href="services.html">บริการของเรา</a>
+                    <a class="nav-link active" href="contact.html">ติดต่อเรา</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <!-- ข้อมูลส่วนหัวและฟอร์มจองคิวเดิมของเสี่ย (กู้คืนมาให้ครบแล้วครับ) -->
+        <div class="page-header-banner text-center text-white p-4 p-md-5 rounded-3 mb-4">
+            <i class="bi bi-calendar2-check-fill display-4 text-warning mb-2 d-block"></i>
+            <h1 class="fw-bold mb-2">จองคิวซ่อมล่วงหน้า</h1>
+            <p class="lead mb-0 text-white-50">กรอกข้อมูล เลือกวันเวลา และชำระเงินมัดจำ เพื่อยืนยันคิวซ่อมของคุณ</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- ส่วนฟอร์มจองคิว (ฝั่งซ้าย) -->
+            <div class="col-lg-7">
+                <div class="p-4 rounded-3 shadow-sm" style="background-color: #ffffff; border: 1px solid #eef0f2;">
+                    <h3 class="fs-5 fw-bold text-dark mb-3"><i
+                            class="bi bi-file-earmark-text text-warning me-2"></i>รายละเอียดการแจ้งซ่อม</h3>
+                    <form action="https://formspree.io/f/meebvpnk" method="POST" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label class="form-label text-dark fw-medium small">ชื่อ-นามสกุล ผู้แจ้ง</label>
+                            <input type="text" name="name" class="form-control" placeholder="ตัวอย่าง: สมชาย ใจดี"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-dark fw-medium small">เบอร์โทรศัพท์ติดต่อ</label>
+                            <input type="tel" name="phone" class="form-control" placeholder="ตัวอย่าง: 081-234-5678"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-dark fw-medium small">ประเภทอุปกรณ์</label>
+                            <select name="device_type" class="form-select" required>
+                                <option value="" selected disabled>-- กรุณาเลือกประเภทอุปกรณ์ --</option>
+                                <option value="notebook">คอมพิวเตอร์ / โน้ตบุ๊ก</option>
+                                <option value="smartphone">โทรศัพท์มือถือ / แท็บเล็ต</option>
+                                <option value="printer">เครื่องพิมพ์ (Printer)</option>
+                                <option value="network">ระบบเน็ตเวิร์ก / กล้อง CCTV</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <label
+                                        class="form-label text-dark fw-medium small">วันที่ต้องการเข้ารับบริการ</label>
+                                    <input type="date" name="booking_date" class="form-control" required>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label text-dark fw-medium small">เวลาที่สะดวก</label>
+                                    <input type="time" name="booking_time" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-dark fw-medium small">รายละเอียดอาการเสีย</label>
+                            <textarea name="message" class="form-control" rows="4" placeholder="ระบุอาการเสีย..."
+                                required></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <div class="alert alert-info small">
+                                <i class="bi bi-info-circle"></i> โปรดแจ้งโอนเงินผ่านทาง Facebook Messenger
+                                เพื่อความรวดเร็วในการตรวจสอบครับ
+                            </div>
+                        </div>
+                        <button type="submit" class="btn w-100 py-2.5 text-white fw-bold"
+                            style="background-color: #ff7a00;">
+                            <i class="bi bi-send-fill me-2"></i> ส่งข้อมูลแจ้งซ่อมด่วน
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ส่วน QR Code (ฝั่งขวา) -->
+            <div class="col-lg-5">
+                <div class="p-4 rounded-3 shadow-sm text-white h-100"
+                    style="background-color: #1a1a1a; border-left: 4px solid #ff7a00;">
+                    <h3 class="fs-5 fw-bold mb-3 text-center" style="color: #ff7a00;"><i
+                            class="bi bi-qr-code-scan me-2"></i>สแกนจ่ายเงินมัดจำ</h3>
+                    <div class="bg-white p-3 rounded-3 mx-auto mb-3" style="max-width: 220px;">
+                        <img src="qr-payment.jpg" alt="QR Code สำหรับชำระเงินมัดจำ" class="img-fluid">
+                    </div>
+                    <p class="text-white-50 small text-center mb-2">สแกนผ่านแอปธนาคาร มัดจำ 100 บาท</p>
+                    <hr class="border-secondary my-3">
+                    <p class="text-white-50 small mb-0"><i
+                            class="bi bi-info-circle-fill me-1"></i>โอนเงินแล้วอย่าลืมแนบสลิปในฟอร์มด้านซ้าย
+                        เพื่อยืนยันการจอง</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ข้อมูลติดต่อด้านล่าง -->
+    <div class="container my-4">
+        <div class="p-4 rounded-3 shadow-sm text-white h-100"
+            style="background-color: #f8f5f5; border-left: 4px solid #ff7a00;">
+            <h3 class="fs-5 fw-bold mb-4" style="color: #ff7a00;"><i
+                    class="bi bi-telephone-inbound-fill me-2"></i>ช่องทางติดต่อด่วน</h3>
+            <p class="text-black-50 small">123/45 ถนนเอกราช ต.สะเตง อ.เมือง จ.ยะลา 95000</p>
+            <p class="text-black-50 small">สายด่วน: 081-XXX-XXXX</p>
+        </div>
+    </div>
+
+    <!-- แถบเมนูล่าง (ปรับปรุงไอคอนให้เท่ากับหน้า index) -->
+    <div class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="bi bi-house-door-fill"></i>
+            <span>หน้าแรก</span>
+        </a>
+        <a href="services.html" class="mobile-nav-item">
+            <i class="bi bi-wrench-adjustable-circle"></i>
+            <span>บริการ</span>
+        </a>
+        <a href="contact.html" class="mobile-nav-item active">
+            <i class="bi bi-chat-dots-fill"></i>
+            <span>แจ้งซ่อม</span>
+        </a>
+    </div>
+    <!-- ปุ่ม Messenger ลอย -->
+    <button class="messenger-fab" onclick="toggleChat()">
+        <i class="bi bi-messenger" style="font-size: 1.5rem; color: white;"></i>
+    </button>
+
+    <!-- กล่อง Chatbox -->
+    <div class="chat-box" id="chatBox">
+        <div class="chat-box-header" id="chatHeader">
+            <span>IT Mali Center</span>
+            <i class="bi bi-x" onclick="toggleChat()" style="cursor:pointer;"></i>
+        </div>
+        <div class="chat-box-body">
+            <div class="chat-bubble">สวัสดีครับ มีอะไรให้เราช่วยดูแลแจ้งซ่อมไหมครับ?</div>
+            <a href="https://m.me/yourpage" target="_blank" class="chat-box-cta">ทักแชทสอบถาม</a>
+        </div>
+    </div>
+
+    <!-- Script สำหรับควบคุมการเปิด-ปิดกล่องแชท -->
+    <script>
+        function toggleChat() {
+            var chatBox = document.getElementById("chatBox");
+            if (chatBox.style.display === "none" || chatBox.style.display === "") {
+                chatBox.style.display = "block";
+            } else {
+                chatBox.style.display = "none";
+            }
+        }
+    </script>
+
+    <!-- Chatbox scripts คงเดิม -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script> /* ฟังก์ชัน Chatbox ของเดิม */</script>
+</body>
+
+</html>
